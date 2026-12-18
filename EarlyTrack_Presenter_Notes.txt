@@ -1,0 +1,67 @@
+EARLYTRACK — LAST-MINUTE PRESENTER NOTES
+Project: Student Academic Risk Prediction and Early-Warning System
+Presenter: Ankita Banerjee | Roll No.: [fill in]
+
+OPENING (say this first)
+“Good afternoon. My project is EarlyTrack, a machine-learning-based student academic risk prediction and early-warning system. The aim is to identify students who may need academic support by analysing indicators such as attendance, study hours, assignment performance, quiz scores, previous academic performance, and learning-platform activity. The prototype compares Logistic Regression and Random Forest and demonstrates how analytics can support timely, human-led intervention.”
+
+SLIDE-BY-SLIDE SPEAKING GUIDE (about 60–90 seconds)
+1. Title: “EarlyTrack is a prototype for identifying possible academic risk early, so that support can be offered before difficulties become severe.”
+2. Problem: “Academic warning signs are spread across different indicators. The project combines them and treats the output as a prompt for human review, not a final judgement.”
+3. Data: “I used 1,500 synthetically generated records with six indicators. There are 1,002 not-at-risk and 498 at-risk examples. No real student records were used.”
+4. Workflow: “The pipeline loads the CSV, validates its columns, splits it 80:20, trains two models, evaluates them, and presents results for human review.”
+5. Method: “I compared Logistic Regression and Random Forest. I used a stratified split with 1,200 training rows and 300 test rows. I evaluated five metrics.”
+6. Results: “Logistic Regression achieved the highest F1-score, 0.594, and recall, 0.740. Random Forest had higher accuracy, 0.700. So I selected Logistic Regression based on F1.”
+7. Confusion matrix: “The selected model detected 74 of the 100 positive test examples, but also generated 75 false alerts. This is why alerts must be checked by a person.”
+8. Responsible use: “The main limitations are synthetic data, no real-world validation, and no fairness or temporal audit. Real use needs approval, privacy controls and validation.”
+9. Closing: “The project demonstrates a reproducible ML workflow, but does not claim that the model is ready for real institutional deployment. Thank you.”
+
+MOST IMPORTANT DATA-PROVENANCE ANSWER
+Q: “Where did you get the data?”
+A: “This prototype uses a synthetic dataset generated programmatically because I did not have an authorised institutional dataset. The report explicitly identifies the data and results as synthetic. The next step would be to obtain institutional approval and evaluate the method on properly governed, de-identified data.”
+
+QUICK VIVA ANSWERS
+Q: Why did you choose this topic?
+A: It connects machine learning and data analytics to a practical educational-support problem and allows the complete data-to-evaluation workflow to be demonstrated.
+
+Q: Why Logistic Regression?
+A: It is a simple, interpretable binary-classification baseline. It achieved a higher F1-score than Random Forest in this experiment: 0.594 versus 0.583.
+
+Q: Why not choose Random Forest, which had higher accuracy?
+A: Random Forest accuracy was 0.700, compared with 0.663 for Logistic Regression. However, Logistic Regression had better recall (0.740) and F1 (0.594). The selection rule in this prototype was the higher F1-score, because both false positives and false negatives matter.
+
+Q: What is precision?
+A: Of all examples predicted as at-risk, the fraction that were actually positive in the test labels. Here it is about 0.497.
+
+Q: What is recall?
+A: Of all positive examples in the test labels, the fraction detected by the model. Here it is 0.740, or 74 out of 100.
+
+Q: What is F1-score?
+A: The harmonic mean of precision and recall. It balances the two rather than relying on accuracy alone.
+
+Q: What is ROC-AUC?
+A: A threshold-independent measure of how well the model ranks positive examples above negative examples. The selected model achieved 0.772 on this synthetic test set.
+
+Q: What are the confusion-matrix values?
+A: True negatives 125, false positives 75, false negatives 26, and true positives 74.
+
+Q: Why is data split into training and testing?
+A: The model learns from the training data, and the held-out test data provides a separate estimate of performance on examples not used to fit the model.
+
+Q: Why use StandardScaler?
+A: Logistic Regression benefits from numeric features being on comparable scales. Scaling is included inside a pipeline so it is fitted using only the training data. Random Forest does not require the same scaling.
+
+Q: What are the limitations?
+A: Synthetic data and simulated labels; no real-world or external validation; no time-based or subgroup fairness audit; limited features; and no live dashboard or institutional integration.
+
+Q: What would you do next?
+A: Obtain approval for a properly governed dataset, define the outcome label with educators, validate across courses and semesters, assess fairness and calibration, tune alert thresholds, and build a secure dashboard for human review.
+
+DO NOT CLAIM
+- Do not claim that real IIT Patna student data were used.
+- Do not claim the model is deployed or connected to an institutional LMS.
+- Do not claim a live dashboard was implemented.
+- Do not call the metrics real-world accuracy. They are synthetic-benchmark results.
+
+IF YOU HAVE ONLY 20 SECONDS
+“EarlyTrack is a reproducible student-risk screening prototype. On 1,500 synthetic records, I compared Logistic Regression and Random Forest. Logistic Regression achieved a 0.594 F1-score and 0.740 recall. The key finding is that machine-learning flags need human review, privacy safeguards and validation on authorised real data before use.”
